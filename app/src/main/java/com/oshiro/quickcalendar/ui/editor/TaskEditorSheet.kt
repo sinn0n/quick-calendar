@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Add
@@ -48,12 +49,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.oshiro.quickcalendar.R
 import com.oshiro.quickcalendar.domain.model.RecurrenceType
 import com.oshiro.quickcalendar.domain.model.Subtask
 import com.oshiro.quickcalendar.ui.calendar.TaskEditorDraft
+import com.oshiro.quickcalendar.ui.theme.LiquidGlassPalette
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -86,7 +89,11 @@ fun TaskEditorSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState
+        sheetState = sheetState,
+        containerColor = LiquidGlassPalette.SheetBackground,
+        contentColor = LiquidGlassPalette.TextPrimary,
+        scrimColor = Color(0xAA040A0C),
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     ) {
         Column(
             modifier = Modifier

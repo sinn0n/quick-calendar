@@ -4,15 +4,15 @@
 
 # QuickCalendar
 
-**Минималистичный Android-календарь (Material You) для быстрой отметки задач прямо из уведомлений и виджетов**
+**Минималистичный Android-календарь в стиле Liquid Glass Dark для быстрой отметки задач прямо из уведомлений и виджетов**
 
 *Локальное хранение без аккаунтов · Голосовой ввод RU/EN · Адаптировано под Android 8.0+ и MagicOS*
 
 <br />
 
-[![Скачать APK v1.0.1](https://img.shields.io/badge/Скачать_APK-v1.0.1-4F46E5?style=for-the-badge&logo=android&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)
+[![Скачать APK v1.1.0](https://img.shields.io/badge/Скачать_APK-v1.1.0-F05434?style=for-the-badge&logo=android&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)
 &nbsp;
-[![Все релизы](https://img.shields.io/badge/GitHub_Releases-v1.0.1-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest)
+[![Все релизы](https://img.shields.io/badge/GitHub_Releases-v1.1.0-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest)
 
 <br />
 
@@ -35,9 +35,9 @@
     <td align="center" width="33%">
       <img src="docs/assets/screen-calendar.jpg" alt="Календарь Месяц и Неделя" width="260" />
       <br />
-      <b>Календарь (Месяц / Неделя)</b>
+      <b>Liquid Glass Dark Календарь</b>
       <br />
-      <sub>Индикаторы задач, блок «Сегодня», подзадачи и 1-тап чекбоксы</sub>
+      <sub>Изумрудное стекло, коралловый маркер, круглые чекбоксы и стеклянный док</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/assets/screen-editor.jpg" alt="Голосовой ввод и редактор задач" width="260" />
@@ -87,7 +87,7 @@
 
 ## Установка APK и настройка на MagicOS (Honor)
 
-1. Нажмите кнопку **[Скачать APK v1.0.1](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)** сверху (для приватного репозитория нужно быть авторизованным в GitHub в браузере).
+1. Нажмите кнопку **[Скачать APK v1.1.0](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)** сверху (для приватного репозитория нужно быть авторизованным в GitHub в браузере).
 2. Установите скачанный файл `QuickCalendar.apk` на смартфон (Android 8.0+).
 3. Откройте **Настройки** внутри приложения (иконка шестерёнки) и проверьте блок **«Надёжность фона (MagicOS / Android)»**:
    * Разрешите **уведомления** и **точные будильники**.

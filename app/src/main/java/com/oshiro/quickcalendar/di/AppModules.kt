@@ -3,7 +3,9 @@ package com.oshiro.quickcalendar.di
 import android.content.Context
 import androidx.room.Room
 import com.oshiro.quickcalendar.data.local.QuickCalendarDatabase
+import com.oshiro.quickcalendar.data.local.SettingsDataStore
 import com.oshiro.quickcalendar.data.local.dao.TaskDao
+import com.oshiro.quickcalendar.data.repository.SettingsRepository
 import com.oshiro.quickcalendar.data.repository.TaskRepository
 import com.oshiro.quickcalendar.data.repository.TaskRepositoryImpl
 import dagger.Binds
@@ -39,4 +41,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindTaskRepository(impl: TaskRepositoryImpl): TaskRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsRepository(impl: SettingsDataStore): SettingsRepository
 }

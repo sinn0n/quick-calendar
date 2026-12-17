@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.oshiro.quickcalendar.data.repository.SettingsRepository
 import com.oshiro.quickcalendar.domain.model.AppLanguage
 import com.oshiro.quickcalendar.domain.model.AppSettings
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -23,7 +24,7 @@ private val Context.settingsDataStore: DataStore<Preferences> by preferencesData
 @Singleton
 class SettingsDataStore @Inject constructor(
     @ApplicationContext private val context: Context
-) {
+) : SettingsRepository {
     private object Keys {
         val DAILY_SUMMARY_ENABLED = booleanPreferencesKey("daily_summary_enabled")
         val DAILY_SUMMARY_HOUR = intPreferencesKey("daily_summary_hour")
@@ -33,7 +34,7 @@ class SettingsDataStore @Inject constructor(
         val APP_LANGUAGE = stringPreferencesKey("app_language")
     }
 
-    val settingsFlow: Flow<AppSettings> = context.settingsDataStore.data.map { prefs ->
+    override val settingsFlow: Flow<AppSettings> = context.settingsDataStore.data.map { prefs ->
         val rawReminder = prefs[Keys.DEFAULT_REMINDER_MINUTES]
         AppSettings(
             dailySummaryEnabled = prefs[Keys.DAILY_SUMMARY_ENABLED] ?: true,
@@ -50,30 +51,30 @@ class SettingsDataStore @Inject constructor(
         )
     }
 
-    suspend fun getSettingsOnce(): AppSettings = settingsFlow.first()
+    override suspend fun getSettingsOnce(): AppSettings = settingsFlow.first()
 
-    suspend fun setDailySummaryEnabled(enabled: Boolean) {
+    override suspend fun setDailySummaryEnabled(enabled: Boolean) {
         context.settingsDataStore.edit { it[Keys.DAILY_SUMMARY_ENABLED] = enabled }
     }
 
-    suspend fun setDailySummaryTime(hour: Int, minute: Int) {
+    override suspend fun setDailySummaryTime(hour: Int, minute: Int) {
         context.settingsDataStore.edit {
             it[Keys.DAILY_SUMMARY_HOUR] = hour.coerceIn(0, 23)
             it[Keys.DAILY_SUMMARY_MINUTE] = minute.coerceIn(0, 59)
         }
     }
 
-    suspend fun setFirstDayOfWeek(dayOfWeek: DayOfWeek) {
+    override suspend fun setFirstDayOfWeek(dayOfWeek: DayOfWeek) {
         context.settingsDataStore.edit { it[Keys.FIRST_DAY_OF_WEEK] = dayOfWeek.value }
     }
 
-    suspend fun setDefaultReminderMinutes(minutes: Int?) {
+    override suspend fun setDefaultReminderMinutes(minutes: Int?) {
         context.settingsDataStore.edit {
             it[Keys.DEFAULT_REMINDER_MINUTES] = minutes ?: -1
         }
     }
 
-    suspend fun setAppLanguage(language: AppLanguage) {
+    override suspend fun setAppLanguage(language: AppLanguage) {
         context.settingsDataStore.edit { it[Keys.APP_LANGUAGE] = language.tag }
     }
 }

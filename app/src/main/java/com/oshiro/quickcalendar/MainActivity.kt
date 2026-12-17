@@ -162,7 +162,7 @@ class MainActivity : AppCompatActivity() {
         handleLaunchIntent(intent)
     }
 
-    protected open fun onVoiceTextRecognized(spokenText: String) {
+    private fun onVoiceTextRecognized(spokenText: String) {
         viewModel.applyParsedVoiceInput(ParsedTaskInput(title = spokenText))
     }
 

@@ -1,31 +1,27 @@
 package com.oshiro.quickcalendar.di
 
-import com.oshiro.quickcalendar.domain.model.AppSettings
-import com.oshiro.quickcalendar.domain.model.Task
 import com.oshiro.quickcalendar.domain.ports.TaskAlarmController
 import com.oshiro.quickcalendar.domain.ports.WidgetRefresher
+import com.oshiro.quickcalendar.notification.TaskAlarmScheduler
+import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import java.time.LocalDate
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object PortModules {
+abstract class AlarmBindingsModule {
 
-    @Provides
+    @Binds
     @Singleton
-    fun provideTaskAlarmController(): TaskAlarmController = object : TaskAlarmController {
-        override fun scheduleTaskReminder(task: Task) = Unit
-        override fun cancelTaskReminder(taskId: Long) = Unit
-        override suspend fun rescheduleAllTasks() = Unit
-        override fun scheduleDailySummary(settings: AppSettings) = Unit
-        override fun cancelDailySummary() = Unit
-        override fun sendTestNotification() = Unit
-        override fun snoozeTask(taskId: Long, targetDate: LocalDate, snoozeMinutes: Int) = Unit
-    }
+    abstract fun bindTaskAlarmController(impl: TaskAlarmScheduler): TaskAlarmController
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+object WidgetPlaceholderModule {
 
     @Provides
     @Singleton

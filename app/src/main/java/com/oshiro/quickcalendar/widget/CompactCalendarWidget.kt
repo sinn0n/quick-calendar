@@ -3,9 +3,9 @@ package com.oshiro.quickcalendar.widget
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.datastore.preferences.core.Preferences
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
@@ -20,6 +20,7 @@ import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
+import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -32,15 +33,18 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
+import androidx.glance.state.GlanceStateDefinition
+import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextDecoration
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
 import com.oshiro.quickcalendar.MainActivity
 import com.oshiro.quickcalendar.R
+import com.oshiro.quickcalendar.VoiceCaptureActivity
 import com.oshiro.quickcalendar.domain.model.TaskInstance
+import com.oshiro.quickcalendar.domain.model.WidgetStyle
 import com.oshiro.quickcalendar.ui.calendar.CalendarDateUtils
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -51,13 +55,18 @@ import java.util.Locale
 
 class CompactCalendarWidget : GlanceAppWidget() {
 
+    override val stateDefinition: GlanceStateDefinition<*> = PreferencesGlanceStateDefinition
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val today = LocalDate.now()
         val month = YearMonth.from(today)
         val entryPoint = context.widgetEntryPoint()
-        val firstDayOfWeek = runCatching {
-            entryPoint.settingsRepository().getSettingsOnce().firstDayOfWeek
-        }.getOrDefault(DayOfWeek.MONDAY)
+        val settings = runCatching {
+            entryPoint.settingsRepository().getSettingsOnce()
+        }.getOrNull()
+
+        val firstDayOfWeek = settings?.firstDayOfWeek ?: DayOfWeek.MONDAY
+        val widgetStyle = settings?.widgetStyle ?: WidgetStyle.LIQUID_GLASS
 
         val gridDates = CalendarDateUtils.buildMonthGrid(month, firstDayOfWeek)
         val tasksByDate = runCatching {
@@ -66,8 +75,11 @@ class CompactCalendarWidget : GlanceAppWidget() {
         val todayTasks = tasksByDate[today].orEmpty()
 
         provideContent {
-            CompactCalendarLiquidGlassContent(
+            // Observe refresh nonce so Glance reliably pushes updated RemoteViews on MagicOS
+            currentState<Preferences>()[WIDGET_REFRESH_NONCE]
+            CompactCalendarStyledContent(
                 context = context,
+                spec = widgetVisualSpecFor(widgetStyle),
                 today = today,
                 month = month,
                 firstDayOfWeek = firstDayOfWeek,
@@ -80,8 +92,9 @@ class CompactCalendarWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun CompactCalendarLiquidGlassContent(
+private fun CompactCalendarStyledContent(
     context: Context,
+    spec: WidgetVisualSpec,
     today: LocalDate,
     month: YearMonth,
     firstDayOfWeek: DayOfWeek,
@@ -100,11 +113,6 @@ private fun CompactCalendarLiquidGlassContent(
     val rows = gridDates.chunked(7)
     val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
-    val whitePrimary = ColorProvider(Color(0xF2FFFFFF))
-    val whiteSecondary = ColorProvider(Color(0xCCFFFFFF))
-    val whiteDim = ColorProvider(Color(0x66FFFFFF))
-    val coralAccent = ColorProvider(Color(0xFFFF7A5C))
-
     val openTodayIntent = Intent(context, MainActivity::class.java).apply {
         putExtra(MainActivity.EXTRA_OPEN_EPOCH_DAY, today.toEpochDay())
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -113,15 +121,15 @@ private fun CompactCalendarLiquidGlassContent(
         action = MainActivity.ACTION_ADD_TASK
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
     }
-    val voiceIntent = Intent(context, MainActivity::class.java).apply {
-        action = MainActivity.ACTION_VOICE_TASK
+    val voiceIntent = Intent(context, VoiceCaptureActivity::class.java).apply {
+        action = VoiceCaptureActivity.ACTION_VOICE_CAPTURE
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
     }
 
     Row(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(ImageProvider(R.drawable.widget_liquid_glass_bg))
+            .background(ImageProvider(spec.backgroundRes))
             .padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -138,7 +146,7 @@ private fun CompactCalendarLiquidGlassContent(
                     .fillMaxWidth()
                     .clickable(actionStartActivity(openTodayIntent)),
                 style = TextStyle(
-                    color = whitePrimary,
+                    color = spec.textPrimary,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -153,7 +161,7 @@ private fun CompactCalendarLiquidGlassContent(
                             .uppercase(locale),
                         modifier = GlanceModifier.defaultWeight(),
                         style = TextStyle(
-                            color = whiteSecondary,
+                            color = spec.textSecondary,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Medium,
                             textAlign = TextAlign.Center
@@ -190,13 +198,13 @@ private fun CompactCalendarLiquidGlassContent(
                                 Box(
                                     modifier = GlanceModifier
                                         .size(19.dp)
-                                        .background(ImageProvider(R.drawable.widget_today_circle)),
+                                        .background(ImageProvider(spec.todayCircleRes)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
                                         text = date.dayOfMonth.toString(),
                                         style = TextStyle(
-                                            color = whitePrimary,
+                                            color = spec.todayText,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                             textAlign = TextAlign.Center
@@ -208,9 +216,9 @@ private fun CompactCalendarLiquidGlassContent(
                                     text = date.dayOfMonth.toString(),
                                     style = TextStyle(
                                         color = when {
-                                            hasPending && inMonth -> coralAccent
-                                            inMonth -> whitePrimary
-                                            else -> whiteDim
+                                            hasPending && inMonth -> spec.accentDot
+                                            inMonth -> spec.textPrimary
+                                            else -> spec.textDim
                                         },
                                         fontSize = 10.sp,
                                         fontWeight = if (hasPending) FontWeight.Bold else FontWeight.Normal,
@@ -226,7 +234,7 @@ private fun CompactCalendarLiquidGlassContent(
 
         Spacer(modifier = GlanceModifier.width(12.dp))
 
-        // RIGHT COLUMN: Today's tasks or "Сегодня нет событий" + bottom-right glass "+" & mic buttons
+        // RIGHT COLUMN: Today's tasks (with instant toggle + strikethrough) + bottom-right buttons
         Box(
             modifier = GlanceModifier
                 .defaultWeight()
@@ -242,7 +250,7 @@ private fun CompactCalendarLiquidGlassContent(
                     Text(
                         text = context.getString(R.string.widget_no_events_today),
                         style = TextStyle(
-                            color = whitePrimary,
+                            color = spec.textPrimary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Normal,
                             textAlign = TextAlign.Center
@@ -255,7 +263,11 @@ private fun CompactCalendarLiquidGlassContent(
                         .fillMaxSize()
                         .padding(bottom = 32.dp)
                 ) {
-                    items(todayTasks, itemId = { it.task.id }) { instance ->
+                    items(
+                        items = todayTasks,
+                        // Encode completion state in itemId so MagicOS RemoteViewsAdapter always rebinds row
+                        itemId = { (it.task.id shl 1) or (if (it.isCompleted) 1L else 0L) }
+                    ) { instance ->
                         val toggleParams = actionParametersOf(
                             WIDGET_PARAM_TASK_ID to instance.task.id,
                             WIDGET_PARAM_EPOCH_DAY to today.toEpochDay()
@@ -270,8 +282,9 @@ private fun CompactCalendarLiquidGlassContent(
                             Text(
                                 text = if (instance.isCompleted) "☑" else "☐",
                                 style = TextStyle(
-                                    color = if (instance.isCompleted) whiteDim else whitePrimary,
-                                    fontSize = 13.sp
+                                    color = if (instance.isCompleted) spec.checkedAccent else spec.textPrimary,
+                                    fontSize = 13.sp,
+                                    fontWeight = if (instance.isCompleted) FontWeight.Bold else FontWeight.Normal
                                 )
                             )
                             Spacer(modifier = GlanceModifier.width(6.dp))
@@ -280,18 +293,26 @@ private fun CompactCalendarLiquidGlassContent(
                                     text = instance.task.title,
                                     maxLines = 1,
                                     style = TextStyle(
-                                        color = if (instance.isCompleted) whiteDim else whitePrimary,
+                                        color = if (instance.isCompleted) spec.textDim else spec.textPrimary,
                                         fontSize = 12.sp,
-                                        textDecoration = if (instance.isCompleted) TextDecoration.LineThrough
-                                        else TextDecoration.None
+                                        textDecoration = if (instance.isCompleted) {
+                                            TextDecoration.LineThrough
+                                        } else {
+                                            TextDecoration.None
+                                        }
                                     )
                                 )
                                 instance.task.startTime?.let { start ->
                                     Text(
                                         text = start.format(timeFormatter),
                                         style = TextStyle(
-                                            color = whiteSecondary,
-                                            fontSize = 10.sp
+                                            color = if (instance.isCompleted) spec.textDim else spec.textSecondary,
+                                            fontSize = 10.sp,
+                                            textDecoration = if (instance.isCompleted) {
+                                                TextDecoration.LineThrough
+                                            } else {
+                                                TextDecoration.None
+                                            }
                                         )
                                     )
                                 }
@@ -301,7 +322,6 @@ private fun CompactCalendarLiquidGlassContent(
                 }
             }
 
-            // Bottom-right liquid-glass circular buttons (Mic + "+")
             Box(
                 modifier = GlanceModifier.fillMaxSize(),
                 contentAlignment = Alignment.BottomEnd
@@ -310,12 +330,12 @@ private fun CompactCalendarLiquidGlassContent(
                     Box(
                         modifier = GlanceModifier
                             .size(26.dp)
-                            .background(ImageProvider(R.drawable.widget_glass_circle_btn))
+                            .background(ImageProvider(spec.circleButtonRes))
                             .clickable(actionStartActivity(voiceIntent)),
                         contentAlignment = Alignment.Center
                     ) {
                         Image(
-                            provider = ImageProvider(R.drawable.ic_widget_mic_white),
+                            provider = ImageProvider(spec.micIconRes),
                             contentDescription = context.getString(R.string.voice_input),
                             modifier = GlanceModifier.size(14.dp)
                         )
@@ -324,12 +344,12 @@ private fun CompactCalendarLiquidGlassContent(
                     Box(
                         modifier = GlanceModifier
                             .size(28.dp)
-                            .background(ImageProvider(R.drawable.widget_glass_circle_btn))
+                            .background(ImageProvider(spec.circleButtonRes))
                             .clickable(actionStartActivity(addIntent)),
                         contentAlignment = Alignment.Center
                     ) {
                         Image(
-                            provider = ImageProvider(R.drawable.ic_widget_add_white),
+                            provider = ImageProvider(spec.addIconRes),
                             contentDescription = context.getString(R.string.add_task),
                             modifier = GlanceModifier.size(16.dp)
                         )

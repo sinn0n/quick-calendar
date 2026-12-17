@@ -14,6 +14,7 @@ import com.oshiro.quickcalendar.domain.model.AppThemeStyle
 import com.oshiro.quickcalendar.domain.model.RecurrenceType
 import com.oshiro.quickcalendar.domain.model.Task
 import com.oshiro.quickcalendar.domain.model.TaskInstance
+import com.oshiro.quickcalendar.domain.model.WidgetStyle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
@@ -61,6 +62,7 @@ class NotificationAndAlarmTest {
             override suspend fun setDefaultReminderMinutes(minutes: Int?) = Unit
             override suspend fun setAppLanguage(language: AppLanguage) = Unit
             override suspend fun setThemeStyle(style: AppThemeStyle) = Unit
+            override suspend fun setWidgetStyle(style: WidgetStyle) = Unit
         }
         scheduler = TaskAlarmScheduler(context, repository, fakeSettings, notificationHelper)
     }

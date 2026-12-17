@@ -10,9 +10,9 @@
 
 <br />
 
-[![Скачать APK v1.2.1](https://img.shields.io/badge/Скачать_APK-v1.2.1-5A5CE6?style=for-the-badge&logo=android&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)
+[![Скачать APK v1.3.0](https://img.shields.io/badge/Скачать_APK-v1.3.0-5A5CE6?style=for-the-badge&logo=android&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)
 &nbsp;
-[![Все релизы](https://img.shields.io/badge/GitHub_Releases-v1.2.1-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest)
+[![Все релизы](https://img.shields.io/badge/GitHub_Releases-v1.3.0-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest)
 
 <br />
 
@@ -20,7 +20,7 @@
 ![MagicOS Ready](https://img.shields.io/badge/MagicOS-Ready-007DFF?style=flat-square)
 ![Themes](https://img.shields.io/badge/Стили-4_встроенные_темы-7D59FA?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
-![Tests](https://img.shields.io/badge/Unit_Tests-28%2F28_passed-22C55E?style=flat-square)
+![Tests](https://img.shields.io/badge/Unit_Tests-29%2F29_passed-22C55E?style=flat-square)
 ![Languages](https://img.shields.io/badge/Языки-RU%20%7C%20EN-6366F1?style=flat-square)
 
 </div>
@@ -107,18 +107,18 @@
 | *«Сдать отчёт 25 декабря в 14:00»* | Сдать отчёт | 25 декабря | `14:00` |
 | *«Call Alex on Monday at 3 pm»* | Call Alex | Next Monday | `15:00` |
 
-* **3 виджета рабочего стола «жидкое стекло» (Jetpack Glance)** + системные шорткаты:
-  * **Компактный календарь (4×2, «жидкое стекло»)** — полупрозрачный двухколоночный виджет: слева дата (`18 декабря пт`) и мини-календарь с коралловым маркером текущего дня, справа список задач на сегодня (с чекбоксами или «Сегодня нет событий») и круглые стеклянные кнопки `+` и микрофона.
-  * **Задачи на сегодня (4×2)** — интерактивные чекбоксы прямо на домашнем экране, кнопки `+` и микрофона.
-  * **Быстрое добавление (1×1)** — мгновенный запуск текстового или голосового ввода.
-  * **App Shortcuts** (долгое нажатие на иконку) и **Quick Settings Tile** (плитка в шторке быстрых настроек).
+* **3 виджета рабочего стола с 5 переключаемыми стилями (Jetpack Glance)** + быстрый голосовой вызов:
+  * В настройках можно выбрать стиль виджетов: **Жидкое стекло** *(полупрозрачное)*, **Bento Soft**, **Liquid Dark**, **Editorial Minimal** или **Aurora OLED**.
+  * **Компактный календарь (4×2)** — двухколоночный виджет: слева дата (`18 декабря пт`) и мини-календарь с маркером текущего дня, справа список задач на сегодня с мгновенным зачёркиванием при отметке и кнопками `+` и микрофона.
+  * **Задачи на сегодня (4×2)** и **Быстрое добавление (1×1)**.
+  * **Быстрый голосовой вызов без входа в приложение (`ACTION_ASSIST`)** — можно назначить QuickCalendar цифровым ассистентом (вызов с любого экрана и экрана блокировки удержанием кнопки питания / жестом ассистента) или запускать через плитку в шторке быстрых настроек: задача распознаётся и сохраняется автоматически.
 * **Полностью приватное и автономное хранение** — всё хранится локально в Room (SQLite), без регистрации, серверов и лишних разрешений.
 
 ---
 
 ## Установка APK и настройка на MagicOS (Honor)
 
-1. Нажмите кнопку **[Скачать APK v1.2.1](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)** сверху (для приватного репозитория нужно быть авторизованным в GitHub в браузере).
+1. Нажмите кнопку **[Скачать APK v1.3.0](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)** сверху (для приватного репозитория нужно быть авторизованным в GitHub в браузере).
 2. Установите скачанный файл `QuickCalendar.apk` на смартфон (Android 8.0+).
 3. Откройте **Настройки** внутри приложения (иконка шестерёнки) и проверьте блок **«Надёжность фона (MagicOS / Android)»**:
    * Разрешите **уведомления** и **точные будильники**.

@@ -68,6 +68,7 @@ import com.oshiro.quickcalendar.R
 import com.oshiro.quickcalendar.domain.model.AppLanguage
 import com.oshiro.quickcalendar.domain.model.AppSettings
 import com.oshiro.quickcalendar.domain.model.AppThemeStyle
+import com.oshiro.quickcalendar.domain.model.WidgetStyle
 import com.oshiro.quickcalendar.ui.theme.LocalQuickCalendarTokens
 import com.oshiro.quickcalendar.ui.theme.ThemeStyleGrid
 import com.oshiro.quickcalendar.ui.theme.ThemedBackdrop
@@ -86,6 +87,7 @@ fun SettingsScreen(
     onSetFirstDayOfWeek: (DayOfWeek) -> Unit,
     onSetAppLanguage: (AppLanguage) -> Unit,
     onSetThemeStyle: (AppThemeStyle) -> Unit,
+    onSetWidgetStyle: (WidgetStyle) -> Unit,
     onSendTestNotification: () -> Unit,
     onRequestNotificationPermission: () -> Unit
 ) {
@@ -151,6 +153,59 @@ fun SettingsScreen(
                     selectedStyle = settings.themeStyle,
                     onSelectStyle = onSetThemeStyle
                 )
+
+                Text(
+                    text = stringResource(R.string.settings_widget_style_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium
+                )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val widgetStyles = listOf(
+                        WidgetStyle.LIQUID_GLASS to R.string.widget_style_liquid_glass,
+                        WidgetStyle.BENTO_SOFT to R.string.widget_style_bento_soft,
+                        WidgetStyle.LIQUID_DARK to R.string.widget_style_liquid_dark,
+                        WidgetStyle.EDITORIAL to R.string.widget_style_editorial,
+                        WidgetStyle.AURORA_OLED to R.string.widget_style_aurora_oled
+                    )
+                    widgetStyles.forEach { (style, labelRes) ->
+                        FilterChip(
+                            selected = settings.widgetStyle == style,
+                            onClick = { onSetWidgetStyle(style) },
+                            label = { Text(stringResource(labelRes)) }
+                        )
+                    }
+                }
+
+                HorizontalDivider()
+
+                // Quick Voice Assist trigger (Siri-like)
+                Text(
+                    text = stringResource(R.string.settings_voice_assist_section),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Card(
+                    modifier = Modifier.bentoCardSurface(tokens, shape = RoundedCornerShape(18.dp)),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_voice_assist_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FilledTonalButton(
+                            onClick = { openVoiceAssistantSettings(context) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.settings_voice_assist_button))
+                        }
+                    }
+                }
 
                 HorizontalDivider()
             // Notifications section
@@ -429,6 +484,18 @@ private fun openExactAlarmSettings(context: Context) {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { context.startActivity(intent) }
+    }
+}
+
+private fun openVoiceAssistantSettings(context: Context) {
+    val intent = Intent(Settings.ACTION_VOICE_INPUT_SETTINGS).apply {
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    runCatching { context.startActivity(intent) }.onFailure {
+        val fallback = Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { context.startActivity(fallback) }
     }
 }
 

@@ -12,6 +12,7 @@ import com.oshiro.quickcalendar.domain.model.AppThemeStyle
 import com.oshiro.quickcalendar.domain.model.CalendarViewMode
 import com.oshiro.quickcalendar.domain.model.ParsedTaskInput
 import com.oshiro.quickcalendar.domain.model.Task
+import com.oshiro.quickcalendar.domain.model.WidgetStyle
 import com.oshiro.quickcalendar.domain.ports.TaskAlarmController
 import com.oshiro.quickcalendar.domain.ports.WidgetRefresher
 import kotlinx.coroutines.Dispatchers
@@ -192,6 +193,24 @@ class CalendarViewModelTest {
         collectJob.cancel()
     }
 
+    @Test
+    fun `switching all five widget styles updates state and triggers widget refresh`() = runTest {
+        val collectJob = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.uiState.collect()
+        }
+        advanceUntilIdle()
+        assertEquals(WidgetStyle.LIQUID_GLASS, viewModel.uiState.value.settings.widgetStyle)
+
+        val before = fakeWidgetRefresher.refreshCount
+        for (style in WidgetStyle.entries) {
+            viewModel.setWidgetStyle(style)
+            advanceUntilIdle()
+            assertEquals(style, viewModel.uiState.value.settings.widgetStyle)
+        }
+        assertEquals(before + WidgetStyle.entries.size, fakeWidgetRefresher.refreshCount)
+        collectJob.cancel()
+    }
+
     private class FakeSettingsRepository : SettingsRepository {
         private val state = MutableStateFlow(AppSettings())
         override val settingsFlow: Flow<AppSettings> = state
@@ -213,6 +232,9 @@ class CalendarViewModelTest {
         }
         override suspend fun setThemeStyle(style: AppThemeStyle) {
             state.value = state.value.copy(themeStyle = style)
+        }
+        override suspend fun setWidgetStyle(style: WidgetStyle) {
+            state.value = state.value.copy(widgetStyle = style)
         }
     }
 

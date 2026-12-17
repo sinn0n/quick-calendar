@@ -12,6 +12,7 @@ import com.oshiro.quickcalendar.data.repository.SettingsRepository
 import com.oshiro.quickcalendar.domain.model.AppLanguage
 import com.oshiro.quickcalendar.domain.model.AppSettings
 import com.oshiro.quickcalendar.domain.model.AppThemeStyle
+import com.oshiro.quickcalendar.domain.model.WidgetStyle
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -34,6 +35,7 @@ class SettingsDataStore @Inject constructor(
         val DEFAULT_REMINDER_MINUTES = intPreferencesKey("default_reminder_minutes")
         val APP_LANGUAGE = stringPreferencesKey("app_language")
         val THEME_STYLE = stringPreferencesKey("theme_style")
+        val WIDGET_STYLE = stringPreferencesKey("widget_style")
     }
 
     override val settingsFlow: Flow<AppSettings> = context.settingsDataStore.data.map { prefs ->
@@ -50,7 +52,8 @@ class SettingsDataStore @Inject constructor(
                 else -> rawReminder
             },
             appLanguage = AppLanguage.fromTag(prefs[Keys.APP_LANGUAGE]),
-            themeStyle = AppThemeStyle.fromName(prefs[Keys.THEME_STYLE])
+            themeStyle = AppThemeStyle.fromName(prefs[Keys.THEME_STYLE]),
+            widgetStyle = WidgetStyle.fromName(prefs[Keys.WIDGET_STYLE])
         )
     }
 
@@ -83,5 +86,9 @@ class SettingsDataStore @Inject constructor(
 
     override suspend fun setThemeStyle(style: AppThemeStyle) {
         context.settingsDataStore.edit { it[Keys.THEME_STYLE] = style.name }
+    }
+
+    override suspend fun setWidgetStyle(style: WidgetStyle) {
+        context.settingsDataStore.edit { it[Keys.WIDGET_STYLE] = style.name }
     }
 }

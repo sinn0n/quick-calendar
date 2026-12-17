@@ -7,6 +7,7 @@ import com.oshiro.quickcalendar.data.repository.TaskRepository
 import com.oshiro.quickcalendar.domain.model.AppLanguage
 import com.oshiro.quickcalendar.domain.model.AppSettings
 import com.oshiro.quickcalendar.domain.model.AppThemeStyle
+import com.oshiro.quickcalendar.domain.model.WidgetStyle
 import com.oshiro.quickcalendar.domain.model.CalendarViewMode
 import com.oshiro.quickcalendar.domain.model.ParsedTaskInput
 import com.oshiro.quickcalendar.domain.model.RecurrenceType
@@ -350,6 +351,13 @@ class CalendarViewModel @Inject constructor(
     fun setThemeStyle(style: AppThemeStyle) {
         viewModelScope.launch {
             settingsDataStore.setThemeStyle(style)
+        }
+    }
+
+    fun setWidgetStyle(style: WidgetStyle) {
+        viewModelScope.launch {
+            settingsDataStore.setWidgetStyle(style)
+            widgetRefresher.refreshAll()
         }
     }
 

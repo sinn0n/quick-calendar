@@ -103,6 +103,16 @@
     <string name="bento_voice_button">Голос</string>
     <string name="bento_add_button">Задача</string>
     <string name="bento_completed_badge">Выполнено</string>
+    <string name="settings_widget_style_title">Стиль виджетов</string>
+    <string name="widget_style_liquid_glass">Жидкое стекло</string>
+    <string name="widget_style_bento_soft">Bento Soft</string>
+    <string name="widget_style_liquid_dark">Liquid Dark</string>
+    <string name="widget_style_editorial">Editorial Minimal</string>
+    <string name="widget_style_aurora_oled">Aurora OLED</string>
+    <string name="voice_quick_saved">Сохранено: %1$s</string>
+    <string name="settings_voice_assist_section">Быстрый голосовой вызов (как Siri)</string>
+    <string name="settings_voice_assist_desc">Назначьте QuickCalendar цифровым ассистентом, чтобы надиктовывать задачи с любого экрана и экрана блокировки (удержанием кнопки питания / жестом ассистента) без входа в приложение, либо используйте плитку «Быстрая задача» в шторке.</string>
+    <string name="settings_voice_assist_button">Настройки ассистента</string>
     <string name="settings_reliability_section">Надёжность фона (MagicOS / Android)</string>
     <string name="settings_notif_perm_title">Разрешение на уведомления</string>
     <string name="settings_exact_alarm_title">Точные будильники</string>

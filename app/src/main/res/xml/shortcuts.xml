@@ -18,8 +18,8 @@
         android:shortcutShortLabel="@string/shortcut_voice_short"
         android:shortcutLongLabel="@string/shortcut_voice_long">
         <intent
-            android:action="com.oshiro.quickcalendar.ACTION_VOICE_TASK"
+            android:action="com.oshiro.quickcalendar.ACTION_VOICE_CAPTURE"
             android:targetPackage="com.oshiro.quickcalendar"
-            android:targetClass="com.oshiro.quickcalendar.MainActivity" />
+            android:targetClass="com.oshiro.quickcalendar.VoiceCaptureActivity" />
     </shortcut>
 </shortcuts>

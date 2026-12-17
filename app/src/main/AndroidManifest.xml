@@ -39,6 +39,24 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
+        <activity
+            android:name=".VoiceCaptureActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:theme="@style/Theme.QuickCalendar.Translucent"
+            android:turnScreenOn="true">
+            <intent-filter>
+                <action android:name="com.oshiro.quickcalendar.ACTION_VOICE_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
             android:enabled="false"

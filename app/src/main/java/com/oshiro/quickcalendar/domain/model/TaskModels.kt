@@ -81,6 +81,19 @@ enum class AppThemeStyle {
     }
 }
 
+enum class WidgetStyle {
+    LIQUID_GLASS,
+    BENTO_SOFT,
+    LIQUID_DARK,
+    EDITORIAL,
+    AURORA_OLED;
+
+    companion object {
+        fun fromName(name: String?): WidgetStyle =
+            entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: LIQUID_GLASS
+    }
+}
+
 data class AppSettings(
     val dailySummaryEnabled: Boolean = true,
     val dailySummaryHour: Int = 8,
@@ -88,5 +101,6 @@ data class AppSettings(
     val firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY,
     val defaultReminderMinutes: Int? = 15,
     val appLanguage: AppLanguage = AppLanguage.SYSTEM,
-    val themeStyle: AppThemeStyle = AppThemeStyle.BENTO_SOFT
+    val themeStyle: AppThemeStyle = AppThemeStyle.BENTO_SOFT,
+    val widgetStyle: WidgetStyle = WidgetStyle.LIQUID_GLASS
 )

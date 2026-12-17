@@ -154,6 +154,7 @@ class MainActivity : AppCompatActivity() {
                                 applyLocale(lang)
                             },
                             onSetThemeStyle = viewModel::setThemeStyle,
+                            onSetWidgetStyle = viewModel::setWidgetStyle,
                             onSendTestNotification = viewModel::sendTestNotification,
                             onRequestNotificationPermission = {
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

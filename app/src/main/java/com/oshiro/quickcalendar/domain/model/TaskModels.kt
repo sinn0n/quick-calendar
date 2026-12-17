@@ -66,11 +66,27 @@ enum class AppLanguage(val tag: String) {
     }
 }
 
+enum class AppThemeStyle {
+    BENTO_SOFT,
+    LIQUID_GLASS,
+    EDITORIAL,
+    AURORA_OLED;
+
+    val isDark: Boolean
+        get() = this == LIQUID_GLASS || this == AURORA_OLED
+
+    companion object {
+        fun fromName(name: String?): AppThemeStyle =
+            entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: BENTO_SOFT
+    }
+}
+
 data class AppSettings(
     val dailySummaryEnabled: Boolean = true,
     val dailySummaryHour: Int = 8,
     val dailySummaryMinute: Int = 30,
     val firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY,
     val defaultReminderMinutes: Int? = 15,
-    val appLanguage: AppLanguage = AppLanguage.SYSTEM
+    val appLanguage: AppLanguage = AppLanguage.SYSTEM,
+    val themeStyle: AppThemeStyle = AppThemeStyle.BENTO_SOFT
 )

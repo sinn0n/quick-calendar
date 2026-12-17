@@ -10,6 +10,7 @@ import com.oshiro.quickcalendar.data.repository.SettingsRepository
 import com.oshiro.quickcalendar.data.repository.TaskRepositoryImpl
 import com.oshiro.quickcalendar.domain.model.AppLanguage
 import com.oshiro.quickcalendar.domain.model.AppSettings
+import com.oshiro.quickcalendar.domain.model.AppThemeStyle
 import com.oshiro.quickcalendar.domain.model.RecurrenceType
 import com.oshiro.quickcalendar.domain.model.Task
 import com.oshiro.quickcalendar.domain.model.TaskInstance
@@ -59,6 +60,7 @@ class NotificationAndAlarmTest {
             override suspend fun setFirstDayOfWeek(dayOfWeek: DayOfWeek) = Unit
             override suspend fun setDefaultReminderMinutes(minutes: Int?) = Unit
             override suspend fun setAppLanguage(language: AppLanguage) = Unit
+            override suspend fun setThemeStyle(style: AppThemeStyle) = Unit
         }
         scheduler = TaskAlarmScheduler(context, repository, fakeSettings, notificationHelper)
     }

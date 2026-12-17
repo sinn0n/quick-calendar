@@ -100,7 +100,16 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            QuickCalendarTheme {
+            LaunchedEffect(uiState.settings.themeStyle) {
+                val style = if (uiState.settings.themeStyle.isDark) {
+                    SystemBarStyle.dark(Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+
+            QuickCalendarTheme(themeStyle = uiState.settings.themeStyle) {
                 NavHost(navController = navController, startDestination = ROUTE_CALENDAR) {
                     composable(ROUTE_CALENDAR) {
                         CalendarScreen(
@@ -116,6 +125,7 @@ class MainActivity : AppCompatActivity() {
                             onEditTask = viewModel::openEditTaskEditor,
                             onAddTaskClick = { viewModel.openNewTaskEditor() },
                             onVoiceInputClick = { startVoiceCapture() },
+                            onSelectThemeStyle = viewModel::setThemeStyle,
                             onOpenSettings = { navController.navigate(ROUTE_SETTINGS) }
                         )
 
@@ -143,6 +153,7 @@ class MainActivity : AppCompatActivity() {
                                 viewModel.setAppLanguage(lang)
                                 applyLocale(lang)
                             },
+                            onSetThemeStyle = viewModel::setThemeStyle,
                             onSendTestNotification = viewModel::sendTestNotification,
                             onRequestNotificationPermission = {
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

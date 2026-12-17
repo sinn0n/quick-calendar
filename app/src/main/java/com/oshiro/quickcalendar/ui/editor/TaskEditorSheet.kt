@@ -49,14 +49,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.oshiro.quickcalendar.R
 import com.oshiro.quickcalendar.domain.model.RecurrenceType
 import com.oshiro.quickcalendar.domain.model.Subtask
 import com.oshiro.quickcalendar.ui.calendar.TaskEditorDraft
-import com.oshiro.quickcalendar.ui.theme.LiquidGlassPalette
+import com.oshiro.quickcalendar.ui.theme.LocalQuickCalendarTokens
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -76,6 +75,7 @@ fun TaskEditorSheet(
     onDelete: (Long) -> Unit,
     onVoiceInputClick: () -> Unit
 ) {
+    val tokens = LocalQuickCalendarTokens.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val locale = Locale.getDefault()
     val dateFormatter = remember(locale) { DateTimeFormatter.ofPattern("d MMM yyyy", locale) }
@@ -90,9 +90,9 @@ fun TaskEditorSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = LiquidGlassPalette.SheetBackground,
-        contentColor = LiquidGlassPalette.TextPrimary,
-        scrimColor = Color(0xAA040A0C),
+        containerColor = tokens.sheetBackground,
+        contentColor = tokens.textPrimary,
+        scrimColor = tokens.scrimColor,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     ) {
         Column(

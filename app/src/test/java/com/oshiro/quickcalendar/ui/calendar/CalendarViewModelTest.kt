@@ -8,6 +8,7 @@ import com.oshiro.quickcalendar.data.repository.SettingsRepository
 import com.oshiro.quickcalendar.data.repository.TaskRepositoryImpl
 import com.oshiro.quickcalendar.domain.model.AppLanguage
 import com.oshiro.quickcalendar.domain.model.AppSettings
+import com.oshiro.quickcalendar.domain.model.AppThemeStyle
 import com.oshiro.quickcalendar.domain.model.CalendarViewMode
 import com.oshiro.quickcalendar.domain.model.ParsedTaskInput
 import com.oshiro.quickcalendar.domain.model.Task
@@ -175,6 +176,22 @@ class CalendarViewModelTest {
         collectJob.cancel()
     }
 
+    @Test
+    fun `switching all four calendar themes updates state cleanly`() = runTest {
+        val collectJob = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.uiState.collect()
+        }
+        advanceUntilIdle()
+        assertEquals(AppThemeStyle.BENTO_SOFT, viewModel.uiState.value.settings.themeStyle)
+
+        for (style in AppThemeStyle.entries) {
+            viewModel.setThemeStyle(style)
+            advanceUntilIdle()
+            assertEquals(style, viewModel.uiState.value.settings.themeStyle)
+        }
+        collectJob.cancel()
+    }
+
     private class FakeSettingsRepository : SettingsRepository {
         private val state = MutableStateFlow(AppSettings())
         override val settingsFlow: Flow<AppSettings> = state
@@ -193,6 +210,9 @@ class CalendarViewModelTest {
         }
         override suspend fun setAppLanguage(language: AppLanguage) {
             state.value = state.value.copy(appLanguage = language)
+        }
+        override suspend fun setThemeStyle(style: AppThemeStyle) {
+            state.value = state.value.copy(themeStyle = style)
         }
     }
 

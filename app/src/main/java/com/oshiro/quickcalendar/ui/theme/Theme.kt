@@ -3,39 +3,15 @@ package com.oshiro.quickcalendar.ui.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-
-private val LiquidGlassDarkColorScheme = darkColorScheme(
-    primary = LiquidGlassPalette.CoralAccent,
-    onPrimary = Color.White,
-    primaryContainer = Color(0x44F05434),
-    onPrimaryContainer = Color(0xFFFFDAD2),
-    secondary = LiquidGlassPalette.MintAccent,
-    onSecondary = Color(0xFF042620),
-    secondaryContainer = Color(0x3056E2C4),
-    onSecondaryContainer = Color(0xFFD6FFF4),
-    tertiary = Color(0xFF7AD9F5),
-    onTertiary = Color(0xFF042430),
-    background = LiquidGlassPalette.DeepObsidian,
-    onBackground = LiquidGlassPalette.TextPrimary,
-    surface = LiquidGlassPalette.SheetBackground,
-    onSurface = LiquidGlassPalette.TextPrimary,
-    surfaceVariant = Color(0x28FFFFFF),
-    onSurfaceVariant = LiquidGlassPalette.TextSecondary,
-    surfaceContainerLow = Color(0x1EFFFFFF),
-    surfaceContainer = Color(0x26FFFFFF),
-    surfaceContainerHigh = Color(0xFF13262B),
-    outline = Color(0x3DFFFFFF),
-    outlineVariant = Color(0x22FFFFFF),
-    error = Color(0xFFFF6B57),
-    onError = Color.White,
-    errorContainer = Color(0x38FF5B45),
-    onErrorContainer = Color(0xFFFFDCD6)
-)
+import com.oshiro.quickcalendar.domain.model.AppThemeStyle
 
 private val QuickCalendarTypography = Typography(
     headlineSmall = TextStyle(
@@ -45,9 +21,9 @@ private val QuickCalendarTypography = Typography(
         letterSpacing = (-0.3).sp
     ),
     titleLarge = TextStyle(
-        fontSize = 20.sp,
+        fontSize = 19.sp,
         lineHeight = 24.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         letterSpacing = (-0.2).sp
     ),
     titleMedium = TextStyle(
@@ -68,7 +44,7 @@ private val QuickCalendarTypography = Typography(
     labelLarge = TextStyle(
         fontSize = 13.sp,
         lineHeight = 18.sp,
-        fontWeight = FontWeight.Medium
+        fontWeight = FontWeight.SemiBold
     ),
     labelMedium = TextStyle(
         fontSize = 12.sp,
@@ -84,11 +60,72 @@ private val QuickCalendarTypography = Typography(
 
 @Composable
 fun QuickCalendarTheme(
+    themeStyle: AppThemeStyle = AppThemeStyle.BENTO_SOFT,
     content: @Composable () -> Unit
 ) {
-    MaterialTheme(
-        colorScheme = LiquidGlassDarkColorScheme,
-        typography = QuickCalendarTypography,
-        content = content
-    )
+    val tokens = remember(themeStyle) { tokensForStyle(themeStyle) }
+
+    val colorScheme = remember(tokens) {
+        if (tokens.isDark) {
+            darkColorScheme(
+                primary = tokens.primaryAccent,
+                onPrimary = tokens.onPrimaryAccent,
+                primaryContainer = tokens.primaryAccent.copy(alpha = 0.28f),
+                onPrimaryContainer = Color.White,
+                secondary = tokens.secondaryAccent,
+                onSecondary = Color.Black,
+                secondaryContainer = tokens.secondaryAccent.copy(alpha = 0.22f),
+                onSecondaryContainer = Color.White,
+                background = tokens.bgColors.first(),
+                onBackground = tokens.textPrimary,
+                surface = tokens.sheetBackground,
+                onSurface = tokens.textPrimary,
+                surfaceVariant = tokens.switcherBg,
+                onSurfaceVariant = tokens.textSecondary,
+                surfaceContainerLow = tokens.cardFillColors.first(),
+                surfaceContainer = tokens.cardFillColors.last(),
+                surfaceContainerHigh = tokens.sheetBackground,
+                outline = tokens.cardBorderColors.first(),
+                outlineVariant = tokens.taskBorderColor,
+                error = Color(0xFFFF6B57),
+                onError = Color.White,
+                errorContainer = tokens.overdueBg,
+                onErrorContainer = tokens.overdueText
+            )
+        } else {
+            lightColorScheme(
+                primary = tokens.primaryAccent,
+                onPrimary = tokens.onPrimaryAccent,
+                primaryContainer = tokens.primaryAccent.copy(alpha = 0.14f),
+                onPrimaryContainer = tokens.primaryAccent,
+                secondary = tokens.secondaryAccent,
+                onSecondary = Color.White,
+                secondaryContainer = tokens.secondaryAccent.copy(alpha = 0.14f),
+                onSecondaryContainer = tokens.secondaryAccent,
+                background = tokens.bgColors.first(),
+                onBackground = tokens.textPrimary,
+                surface = tokens.sheetBackground,
+                onSurface = tokens.textPrimary,
+                surfaceVariant = tokens.switcherBg,
+                onSurfaceVariant = tokens.textSecondary,
+                surfaceContainerLow = tokens.cardFillColors.first(),
+                surfaceContainer = tokens.cardFillColors.first(),
+                surfaceContainerHigh = tokens.sheetBackground,
+                outline = tokens.cardBorderColors.first(),
+                outlineVariant = tokens.taskBorderColor,
+                error = Color(0xFFD92D20),
+                onError = Color.White,
+                errorContainer = tokens.overdueBg,
+                onErrorContainer = tokens.overdueText
+            )
+        }
+    }
+
+    CompositionLocalProvider(LocalQuickCalendarTokens provides tokens) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = QuickCalendarTypography,
+            content = content
+        )
+    }
 }

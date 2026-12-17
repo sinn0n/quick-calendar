@@ -67,9 +67,11 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.oshiro.quickcalendar.R
 import com.oshiro.quickcalendar.domain.model.AppLanguage
 import com.oshiro.quickcalendar.domain.model.AppSettings
-import com.oshiro.quickcalendar.ui.theme.LiquidGlassBackdrop
-import com.oshiro.quickcalendar.ui.theme.LiquidGlassPalette
-import com.oshiro.quickcalendar.ui.theme.liquidGlassSurface
+import com.oshiro.quickcalendar.domain.model.AppThemeStyle
+import com.oshiro.quickcalendar.ui.theme.LocalQuickCalendarTokens
+import com.oshiro.quickcalendar.ui.theme.ThemeStyleGrid
+import com.oshiro.quickcalendar.ui.theme.ThemedBackdrop
+import com.oshiro.quickcalendar.ui.theme.bentoCardSurface
 import java.time.DayOfWeek
 import java.util.Locale
 
@@ -83,6 +85,7 @@ fun SettingsScreen(
     onSetDefaultReminderMinutes: (Int?) -> Unit,
     onSetFirstDayOfWeek: (DayOfWeek) -> Unit,
     onSetAppLanguage: (AppLanguage) -> Unit,
+    onSetThemeStyle: (AppThemeStyle) -> Unit,
     onSendTestNotification: () -> Unit,
     onRequestNotificationPermission: () -> Unit
 ) {
@@ -101,19 +104,20 @@ fun SettingsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    val tokens = LocalQuickCalendarTokens.current
     val notificationsGranted = remember(refreshTick) { isNotificationGranted(context) }
     val exactAlarmsGranted = remember(refreshTick) { isExactAlarmGranted(context) }
     val batteryUnrestricted = remember(refreshTick) { isIgnoringBatteryOptimizations(context) }
 
-    LiquidGlassBackdrop {
+    ThemedBackdrop(tokens = tokens) {
         Scaffold(
             containerColor = Color.Transparent,
             topBar = {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,
-                        titleContentColor = LiquidGlassPalette.TextPrimary,
-                        navigationIconContentColor = LiquidGlassPalette.TextPrimary
+                        titleContentColor = tokens.textPrimary,
+                        navigationIconContentColor = tokens.textPrimary
                     ),
                     title = { Text(stringResource(R.string.settings)) },
                     navigationIcon = {
@@ -136,6 +140,19 @@ fun SettingsScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                // Appearance / 4 Theme Switcher
+                Text(
+                    text = stringResource(R.string.settings_theme_section),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+                ThemeStyleGrid(
+                    selectedStyle = settings.themeStyle,
+                    onSelectStyle = onSetThemeStyle
+                )
+
+                HorizontalDivider()
             // Notifications section
             Text(
                 text = stringResource(R.string.settings_notifications_section),
@@ -265,7 +282,7 @@ fun SettingsScreen(
             )
 
             Card(
-                modifier = Modifier.liquidGlassSurface(shape = RoundedCornerShape(18.dp), elevated = true),
+                modifier = Modifier.bentoCardSurface(tokens, shape = RoundedCornerShape(18.dp)),
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color.Transparent

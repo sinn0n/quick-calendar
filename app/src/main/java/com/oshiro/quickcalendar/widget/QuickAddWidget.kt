@@ -4,15 +4,14 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.GlanceTheme
+import androidx.glance.Image
+import androidx.glance.ImageProvider
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.actionStartActivity
-import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -23,18 +22,15 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
+import androidx.glance.layout.size
 import com.oshiro.quickcalendar.MainActivity
+import com.oshiro.quickcalendar.R
 
 class QuickAddWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {
-            GlanceTheme {
-                QuickAddWidgetContent(context)
-            }
+            QuickAddWidgetContent(context)
         }
     }
 }
@@ -53,8 +49,7 @@ private fun QuickAddWidgetContent(context: Context) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(GlanceTheme.colors.primaryContainer)
-            .cornerRadius(20.dp)
+            .background(ImageProvider(R.drawable.widget_liquid_glass_bg))
             .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalAlignment = Alignment.CenterVertically
@@ -63,18 +58,14 @@ private fun QuickAddWidgetContent(context: Context) {
             modifier = GlanceModifier
                 .fillMaxWidth()
                 .defaultWeight()
-                .background(GlanceTheme.colors.primary)
-                .cornerRadius(14.dp)
+                .background(ImageProvider(R.drawable.widget_glass_item_bg))
                 .clickable(actionStartActivity(addIntent)),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = "+",
-                style = TextStyle(
-                    color = GlanceTheme.colors.onPrimary,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold
-                )
+            Image(
+                provider = ImageProvider(R.drawable.ic_widget_add_white),
+                contentDescription = context.getString(R.string.add_task),
+                modifier = GlanceModifier.size(18.dp)
             )
         }
         Spacer(modifier = GlanceModifier.height(4.dp))
@@ -82,14 +73,14 @@ private fun QuickAddWidgetContent(context: Context) {
             modifier = GlanceModifier
                 .fillMaxWidth()
                 .defaultWeight()
-                .background(GlanceTheme.colors.secondaryContainer)
-                .cornerRadius(14.dp)
+                .background(ImageProvider(R.drawable.widget_glass_item_bg))
                 .clickable(actionStartActivity(voiceIntent)),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = "\uD83C\uDFA4",
-                style = TextStyle(fontSize = 15.sp)
+            Image(
+                provider = ImageProvider(R.drawable.ic_widget_mic_white),
+                contentDescription = context.getString(R.string.voice_input),
+                modifier = GlanceModifier.size(16.dp)
             )
         }
     }

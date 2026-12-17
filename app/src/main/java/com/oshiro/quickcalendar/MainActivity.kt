@@ -21,7 +21,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.oshiro.quickcalendar.domain.model.AppLanguage
-import com.oshiro.quickcalendar.domain.model.ParsedTaskInput
+import com.oshiro.quickcalendar.domain.voice.VoiceTaskParser
 import com.oshiro.quickcalendar.ui.calendar.CalendarScreen
 import com.oshiro.quickcalendar.ui.calendar.CalendarViewModel
 import com.oshiro.quickcalendar.ui.editor.TaskEditorSheet
@@ -163,7 +163,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onVoiceTextRecognized(spokenText: String) {
-        viewModel.applyParsedVoiceInput(ParsedTaskInput(title = spokenText))
+        val parsed = VoiceTaskParser.parse(spokenText)
+        viewModel.applyParsedVoiceInput(parsed)
     }
 
     private fun handleLaunchIntent(intent: Intent?) {

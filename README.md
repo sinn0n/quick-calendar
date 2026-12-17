@@ -10,9 +10,9 @@
 
 <br />
 
-[![Скачать APK v1.2.0](https://img.shields.io/badge/Скачать_APK-v1.2.0-5A5CE6?style=for-the-badge&logo=android&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)
+[![Скачать APK v1.2.1](https://img.shields.io/badge/Скачать_APK-v1.2.1-5A5CE6?style=for-the-badge&logo=android&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)
 &nbsp;
-[![Все релизы](https://img.shields.io/badge/GitHub_Releases-v1.2.0-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest)
+[![Все релизы](https://img.shields.io/badge/GitHub_Releases-v1.2.1-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sinn0n/quick-calendar/releases/latest)
 
 <br />
 
@@ -118,7 +118,7 @@
 
 ## Установка APK и настройка на MagicOS (Honor)
 
-1. Нажмите кнопку **[Скачать APK v1.2.0](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)** сверху (для приватного репозитория нужно быть авторизованным в GitHub в браузере).
+1. Нажмите кнопку **[Скачать APK v1.2.1](https://github.com/sinn0n/quick-calendar/releases/latest/download/QuickCalendar.apk)** сверху (для приватного репозитория нужно быть авторизованным в GitHub в браузере).
 2. Установите скачанный файл `QuickCalendar.apk` на смартфон (Android 8.0+).
 3. Откройте **Настройки** внутри приложения (иконка шестерёнки) и проверьте блок **«Надёжность фона (MagicOS / Android)»**:
    * Разрешите **уведомления** и **точные будильники**.

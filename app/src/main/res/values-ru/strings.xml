@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuickCalendar</string>
+
+    <!-- Navigation & Calendar -->
+    <string name="view_month">Месяц</string>
+    <string name="view_week">Неделя</string>
+    <string name="today">Сегодня</string>
+    <string name="settings">Настройки</string>
+    <string name="back">Назад</string>
+    <string name="previous_period">Назад</string>
+    <string name="next_period">Вперёд</string>
+
+    <!-- Task Sections & States -->
+    <string name="section_overdue">Просрочено</string>
+    <string name="section_all_day">В течение дня</string>
+    <string name="section_scheduled">По времени</string>
+    <string name="no_tasks_for_day">На этот день задач нет</string>
+    <string name="move_to_today">На сегодня</string>
+    <string name="subtasks_progress">%1$d/%2$d подзадач</string>
+
+    <!-- Actions -->
+    <string name="add_task">Добавить задачу</string>
+    <string name="edit_task">Редактировать</string>
+    <string name="voice_input">Голосовой ввод</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="cancel">Отмена</string>
+    <string name="clear">Сбросить</string>
+    <string name="ok">ОК</string>
+
+    <!-- Task Editor -->
+    <string name="task_title_label">Название задачи</string>
+    <string name="task_title_placeholder">Что нужно сделать?</string>
+    <string name="task_description_label">Заметки (необязательно)</string>
+    <string name="task_description_placeholder">Подробности для крупных задач...</string>
+    <string name="task_date_label">Дата</string>
+    <string name="task_time_label">Время</string>
+    <string name="task_all_day_value">Весь день</string>
+    <string name="task_duration_label">Длительность</string>
+    <string name="duration_none">Не указана</string>
+    <string name="duration_minutes">%1$d мин</string>
+    <string name="duration_hours">%1$d ч</string>
+    <string name="task_reminder_label">Напоминание</string>
+    <string name="reminder_none">Без напоминания</string>
+    <string name="reminder_at_time">В момент начала</string>
+    <string name="reminder_minutes_before">За %1$d мин до</string>
+    <string name="task_recurrence_label">Повторение</string>
+    <string name="recurrence_none">Не повторять</string>
+    <string name="recurrence_daily">Каждый день</string>
+    <string name="recurrence_weekly">По дням недели</string>
+    <string name="recurrence_monthly">Каждый месяц</string>
+    <string name="recurrence_custom_days">Каждые N дней</string>
+    <string name="recurrence_interval_label">Интервал</string>
+    <string name="recurrence_end_date_label">Дата окончания (необязательно)</string>
+    <string name="recurrence_no_end_date">Бессрочно</string>
+    <string name="subtasks_label">Подзадачи</string>
+    <string name="add_subtask_placeholder">Добавить подзадачу...</string>
+    <string name="add_subtask_button">Добавить</string>
+    <string name="voice_hint">Скажите задачу, дату и время (например: «Купить молоко завтра в 18:30»)</string>
+    <string name="voice_unavailable">Распознавание речи недоступно на этом устройстве</string>
+    <string name="voice_parsed_applied">Поля заполнены голосом</string>
+    <string name="error_empty_title">Введите название задачи</string>
+
+    <!-- Notifications -->
+    <string name="channel_reminders_name">Напоминания о задачах</string>
+    <string name="channel_reminders_desc">Уведомления перед задачами с быстрой кнопкой «Выполнено»</string>
+    <string name="channel_daily_summary_name">Утренняя сводка</string>
+    <string name="channel_daily_summary_desc">Ежедневный список задач на сегодня</string>
+    <string name="notification_action_done">Выполнено</string>
+    <string name="notification_action_snooze">Отложить 15м</string>
+    <string name="notification_daily_title">Задачи на сегодня (%1$d)</string>
+    <string name="notification_daily_empty">На сегодня задач нет</string>
+    <string name="notification_task_starting">Начало в %1$s</string>
+    <string name="notification_task_all_day">Задача на сегодня</string>
+    <string name="notification_mark_first_done">Готово: %1$s</string>
+
+    <!-- Settings & MagicOS -->
+    <string name="settings_notifications_section">Уведомления</string>
+    <string name="settings_daily_summary">Утренняя сводка задач</string>
+    <string name="settings_daily_summary_time">Время сводки</string>
+    <string name="settings_default_reminder">Напоминание по умолчанию</string>
+    <string name="settings_test_notification">Отправить тестовое уведомление</string>
+    <string name="settings_calendar_section">Календарь и язык</string>
+    <string name="settings_first_day_of_week">Первый день недели</string>
+    <string name="monday">Понедельник</string>
+    <string name="sunday">Воскресенье</string>
+    <string name="settings_language">Язык приложения</string>
+    <string name="language_system">Как в системе</string>
+    <string name="language_ru">Русский</string>
+    <string name="language_en">English</string>
+    <string name="settings_reliability_section">Надёжность фона (MagicOS / Android)</string>
+    <string name="settings_notif_perm_title">Разрешение на уведомления</string>
+    <string name="settings_exact_alarm_title">Точные будильники</string>
+    <string name="settings_battery_title">Оптимизация батареи</string>
+    <string name="status_granted">Разрешено</string>
+    <string name="status_action_needed">Требует настройки</string>
+    <string name="settings_open">Настроить</string>
+    <string name="magicos_tip">На MagicOS (Honor) дополнительно откройте Батарея → Запуск приложений → отключите автоуправление для QuickCalendar (включите Автозапуск, Косвенный запуск и Работу в фоне), чтобы уведомления всегда приходили вовремя.</string>
+
+    <!-- Widgets & Shortcuts -->
+    <string name="widget_today_name">Задачи на сегодня</string>
+    <string name="widget_today_desc">Быстрая отметка задач на сегодня и добавление новых</string>
+    <string name="widget_calendar_name">Компактный календарь</string>
+    <string name="widget_calendar_desc">Мини-календарь с индикаторами задач</string>
+    <string name="widget_quick_add_name">Быстрое добавление</string>
+    <string name="widget_quick_add_desc">Кнопка 1×1 для быстрого создания задачи текстом или голосом</string>
+    <string name="widget_empty_today">На сегодня всё выполнено</string>
+    <string name="shortcut_add_short">Новая задача</string>
+    <string name="shortcut_add_long">Создать новую задачу</string>
+    <string name="shortcut_voice_short">Голосом</string>
+    <string name="shortcut_voice_long">Добавить задачу голосом</string>
+    <string name="tile_quick_add">Быстрая задача</string>
+</resources>

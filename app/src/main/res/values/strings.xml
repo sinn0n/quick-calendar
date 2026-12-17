@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuickCalendar</string>
+
+    <!-- Navigation & Calendar -->
+    <string name="view_month">Month</string>
+    <string name="view_week">Week</string>
+    <string name="today">Today</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="previous_period">Previous</string>
+    <string name="next_period">Next</string>
+
+    <!-- Task Sections & States -->
+    <string name="section_overdue">Overdue</string>
+    <string name="section_all_day">All day</string>
+    <string name="section_scheduled">Scheduled</string>
+    <string name="no_tasks_for_day">No tasks for this day</string>
+    <string name="move_to_today">To Today</string>
+    <string name="subtasks_progress">%1$d/%2$d subtasks</string>
+
+    <!-- Actions -->
+    <string name="add_task">Add task</string>
+    <string name="edit_task">Edit task</string>
+    <string name="voice_input">Voice input</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear">Clear</string>
+    <string name="ok">OK</string>
+
+    <!-- Task Editor -->
+    <string name="task_title_label">Task title</string>
+    <string name="task_title_placeholder">What needs to be done?</string>
+    <string name="task_description_label">Notes (optional)</string>
+    <string name="task_description_placeholder">Details for larger tasks...</string>
+    <string name="task_date_label">Date</string>
+    <string name="task_time_label">Time</string>
+    <string name="task_all_day_value">All day</string>
+    <string name="task_duration_label">Duration</string>
+    <string name="duration_none">None</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="task_reminder_label">Reminder</string>
+    <string name="reminder_none">No reminder</string>
+    <string name="reminder_at_time">At start time</string>
+    <string name="reminder_minutes_before">%1$d min before</string>
+    <string name="task_recurrence_label">Repeat</string>
+    <string name="recurrence_none">Does not repeat</string>
+    <string name="recurrence_daily">Every day</string>
+    <string name="recurrence_weekly">Weekly</string>
+    <string name="recurrence_monthly">Monthly</string>
+    <string name="recurrence_custom_days">Every N days</string>
+    <string name="recurrence_interval_label">Interval</string>
+    <string name="recurrence_end_date_label">End date (optional)</string>
+    <string name="recurrence_no_end_date">Never</string>
+    <string name="subtasks_label">Subtasks</string>
+    <string name="add_subtask_placeholder">Add subtask...</string>
+    <string name="add_subtask_button">Add</string>
+    <string name="voice_hint">Speak task, date and time (e.g. "Buy milk tomorrow at 6 pm")</string>
+    <string name="voice_unavailable">Voice recognition is not available on this device</string>
+    <string name="voice_parsed_applied">Filled from voice input</string>
+    <string name="error_empty_title">Enter a task title</string>
+
+    <!-- Notifications -->
+    <string name="channel_reminders_name">Task Reminders</string>
+    <string name="channel_reminders_desc">Reminders before scheduled tasks with quick Done action</string>
+    <string name="channel_daily_summary_name">Daily Summary</string>
+    <string name="channel_daily_summary_desc">Morning overview of today\'s tasks</string>
+    <string name="notification_action_done">Done</string>
+    <string name="notification_action_snooze">Snooze 15m</string>
+    <string name="notification_daily_title">Tasks for today (%1$d)</string>
+    <string name="notification_daily_empty">No tasks scheduled for today</string>
+    <string name="notification_task_starting">Scheduled at %1$s</string>
+    <string name="notification_task_all_day">Task for today</string>
+    <string name="notification_mark_first_done">Done: %1$s</string>
+
+    <!-- Settings & MagicOS -->
+    <string name="settings_notifications_section">Notifications</string>
+    <string name="settings_daily_summary">Daily morning summary</string>
+    <string name="settings_daily_summary_time">Summary time</string>
+    <string name="settings_default_reminder">Default reminder</string>
+    <string name="settings_test_notification">Send test notification</string>
+    <string name="settings_calendar_section">Calendar &amp; Language</string>
+    <string name="settings_first_day_of_week">First day of week</string>
+    <string name="monday">Monday</string>
+    <string name="sunday">Sunday</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_ru">Русский</string>
+    <string name="language_en">English</string>
+    <string name="settings_reliability_section">Background reliability (MagicOS / Android)</string>
+    <string name="settings_notif_perm_title">Notification permission</string>
+    <string name="settings_exact_alarm_title">Exact alarms permission</string>
+    <string name="settings_battery_title">Battery optimization</string>
+    <string name="status_granted">Allowed</string>
+    <string name="status_action_needed">Needs setup</string>
+    <string name="settings_open">Configure</string>
+    <string name="magicos_tip">On MagicOS (Honor), also open Battery → App launch → disable automatic management for QuickCalendar (enable Auto-launch, Secondary launch, Run in background) so reminders always fire on time.</string>
+
+    <!-- Widgets & Shortcuts -->
+    <string name="widget_today_name">Today\'s Tasks</string>
+    <string name="widget_today_desc">Quickly check off today\'s tasks and add new ones</string>
+    <string name="widget_calendar_name">Compact Calendar</string>
+    <string name="widget_calendar_desc">Mini calendar with task indicators</string>
+    <string name="widget_quick_add_name">Quick Add Task</string>
+    <string name="widget_quick_add_desc">1x1 button to quickly add a task by text or voice</string>
+    <string name="widget_empty_today">All clear for today</string>
+    <string name="shortcut_add_short">New task</string>
+    <string name="shortcut_add_long">Create a new task</string>
+    <string name="shortcut_voice_short">Voice task</string>
+    <string name="shortcut_voice_long">Add task by voice</string>
+    <string name="tile_quick_add">Quick Task</string>
+</resources>
